@@ -22,6 +22,5 @@
     "noFallthroughCasesInSwitch": true,
     "noUncheckedSideEffectImports": true
   },
-  "contentMappers": [{ "package": "vize", "extensions": [".vue"] }],
   "include": ["lab", "design"]
 }
