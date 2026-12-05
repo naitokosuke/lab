@@ -5,7 +5,7 @@ defineSlots<{ default(): unknown }>();
 </script>
 
 <template>
-  <output class="readout" :style="{ '--readout-columns': columns }">
+  <output class="readout" aria-label="Live values" :style="{ '--readout-columns': columns }">
     <slot />
   </output>
 </template>
