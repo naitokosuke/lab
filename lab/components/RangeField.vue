@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /** A labelled range slider; `value` is what to show beside it (the raw number when omitted) */
-defineProps<{ label: string; min: number; max: number; step?: number; value?: string }>();
+const { label, min, max, step, value } = defineProps<{ label: string; min: number; max: number; step?: number; value?: string }>();
 const model = defineModel<number>({ required: true });
 </script>
 

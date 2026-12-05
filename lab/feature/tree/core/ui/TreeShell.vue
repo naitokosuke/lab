@@ -8,7 +8,7 @@
  *   - tree: ツリー本体 (各ページがデータ構造ごとに構築)
  *   - detail: ページ固有の追加デモ (任意)
  */
-defineProps<{
+const { title, description } = defineProps<{
   title: string;
   description?: string;
 }>();

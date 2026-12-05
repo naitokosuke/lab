@@ -9,10 +9,11 @@ import { useSwipeRow } from "./composable";
  * provides. `open` is kept by the owner, so one row is open at a time; `toggle` asks for it.
  * While open, a tap on the row, a touch anywhere else or a scroll closes it.
  */
-const props = withDefaults(defineProps<{ open: boolean; duration?: number; easing?: string }>(), {
-  duration: 280,
-  easing: "cubic-bezier(0.22, 1, 0.36, 1)",
-});
+const {
+  open,
+  duration = 280,
+  easing = "cubic-bezier(0.22, 1, 0.36, 1)",
+} = defineProps<{ open: boolean; duration?: number; easing?: string }>();
 const emit = defineEmits<{ toggle: [open: boolean] }>();
 
 const root = useTemplateRef<HTMLElement>("root");
@@ -20,14 +21,14 @@ const set = useTemplateRef<HTMLElement>("set");
 const content = useTemplateRef<HTMLElement>("content");
 
 const { drag, offset, handlers } = useSwipeRow(root, set, content, {
-  open: () => props.open,
-  toggle: (open) => emit("toggle", open),
+  open: () => open,
+  toggle: (next) => emit("toggle", next),
 });
 
 const style = computed(() => ({
   "--offset": `${offset.value}px`,
-  "--swipe-duration": `${props.duration}ms`,
-  "--swipe-easing": props.easing,
+  "--swipe-duration": `${duration}ms`,
+  "--swipe-easing": easing,
 }));
 </script>
 

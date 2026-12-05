@@ -15,16 +15,19 @@ import { useDock } from "./composable";
  * `away` sinks it below its stage's edge (while something covers the views, a sheet), and
  * brings it back up after.
  */
-const props = withDefaults(
-  defineProps<{ label: string; away?: boolean; reach?: number; grow?: number; fixed?: boolean }>(),
-  { away: false, reach: 120, grow: 0.55, fixed: false },
-);
+const {
+  label,
+  away = false,
+  reach = 120,
+  grow = 0.55,
+  fixed = false,
+} = defineProps<{ label: string; away?: boolean; reach?: number; grow?: number; fixed?: boolean }>();
 defineSlots<{ default(): unknown }>();
 
 const nav = useTemplateRef<HTMLElement>("nav");
 const { dot, dotReady, onEnter, onMove, onLeave } = useDock(nav, {
-  reach: () => props.reach,
-  grow: () => props.grow,
+  reach: () => reach,
+  grow: () => grow,
 });
 </script>
 

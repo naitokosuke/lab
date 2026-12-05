@@ -4,7 +4,7 @@
  * caret / indent / title / selected highlight だけを描く。
  * 子の展開は親側 (各ページの component.vue) が決める。
  */
-defineProps<{
+const { title, depth, hasChildren, isOpened, isSelected, appearances } = defineProps<{
   title: string;
   depth: number;
   hasChildren: boolean;

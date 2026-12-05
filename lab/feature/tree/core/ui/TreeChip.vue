@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /** stats スロットで使う統計チップ。`label: value` 形式 */
-defineProps<{
+const { label, value, emphasis } = defineProps<{
   label: string;
   value: string | number;
   emphasis?: boolean;

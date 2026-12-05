@@ -4,7 +4,7 @@
  * pointer and is the accessible name everywhere. `current` marks it as the one open, which
  * the dock shows with a dot sliding under it.
  */
-defineProps<{ label: string; current?: boolean }>();
+const { label, current } = defineProps<{ label: string; current?: boolean }>();
 const emit = defineEmits<{ click: [event: MouseEvent] }>();
 defineSlots<{ default(): unknown }>();
 const onClick = (e: MouseEvent) => emit("click", e);

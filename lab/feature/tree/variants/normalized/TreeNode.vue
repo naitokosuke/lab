@@ -5,7 +5,7 @@ import type { NodeId } from "../../core";
 import { normalizedCtxKey } from "./ctx";
 import TreeNode from "./TreeNode.vue";
 
-const props = defineProps<{
+const { id, depth, path } = defineProps<{
   id: NodeId;
   depth: number;
   /** root から自分の親までの id 列。DAG で同じ id でも appearance を区別するのに使う */
@@ -15,22 +15,22 @@ const props = defineProps<{
 const ctx = inject(normalizedCtxKey);
 if (ctx === undefined) throw new Error("TreeNode must be used inside <component.vue>");
 
-const title = computed(() => ctx.titleOf(props.id));
-const childIds = computed(() => ctx.childrenOf(props.id));
+const title = computed(() => ctx.titleOf(id));
+const childIds = computed(() => ctx.childrenOf(id));
 const hasChildren = computed(() => childIds.value.length > 0);
-const isOpened = computed(() => ctx.openedIds.value.has(props.id));
-const appearances = computed(() => ctx.appearanceCount(props.id));
+const isOpened = computed(() => ctx.openedIds.value.has(id));
+const appearances = computed(() => ctx.appearanceCount(id));
 const isSelected = computed(() => {
   const sel = ctx.selectedAppearance.value;
   if (sel === null) return false;
-  if (sel.id !== props.id) return false;
+  if (sel.id !== id) return false;
   // 同じ id を持つ別 appearance を区別: path も一致する場合だけ selected
-  if (sel.path.length !== props.path.length) return false;
-  for (let i = 0; i < sel.path.length; i++) if (sel.path[i] !== props.path[i]) return false;
+  if (sel.path.length !== path.length) return false;
+  for (let i = 0; i < sel.path.length; i++) if (sel.path[i] !== path[i]) return false;
   return true;
 });
 
-const childPath = computed(() => [...props.path, props.id]);
+const childPath = computed(() => [...path, id]);
 </script>
 
 <template>

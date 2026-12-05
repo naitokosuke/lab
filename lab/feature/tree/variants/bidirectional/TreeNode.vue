@@ -5,13 +5,13 @@ import type { BiNode } from "./composable";
 import { biCtxKey } from "./ctx";
 import TreeNode from "./TreeNode.vue";
 
-const props = defineProps<{ node: BiNode; depth: number }>();
+const { node, depth } = defineProps<{ node: BiNode; depth: number }>();
 
 const ctx = inject(biCtxKey);
 if (ctx === undefined) throw new Error("TreeNode must be used inside <component.vue>");
 
-const children = computed(() => ctx.filteredChildren(props.node));
-const hasChildren = computed(() => props.node.children.length > 0);
+const children = computed(() => ctx.filteredChildren(node));
+const hasChildren = computed(() => node.children.length > 0);
 </script>
 
 <template>

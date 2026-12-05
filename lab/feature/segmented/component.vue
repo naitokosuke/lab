@@ -7,20 +7,23 @@ import { motionVars, useIndicator, type Option } from "./composable";
  * A segmented control: one radio per option, and a pill under the chosen one that slides and
  * stretches to the next choice. `duration` (ms) and `easing` drive the pill's morph.
  */
-const props = withDefaults(
-  defineProps<{
-    options: readonly Option<V>[];
-    modelValue: V;
-    label: string;
-    duration?: number;
-    easing?: string;
-  }>(),
-  { duration: 350, easing: "cubic-bezier(0.22, 1, 0.36, 1)" },
-);
+const {
+  options,
+  modelValue,
+  label,
+  duration = 350,
+  easing = "cubic-bezier(0.22, 1, 0.36, 1)",
+} = defineProps<{
+  options: readonly Option<V>[];
+  modelValue: V;
+  label: string;
+  duration?: number;
+  easing?: string;
+}>();
 const emit = defineEmits<{ "update:modelValue": [value: V] }>();
 
 const list = useTemplateRef<HTMLElement>("list");
-const { style, ready } = useIndicator(list, () => [props.modelValue, props.options.length]);
+const { style, ready } = useIndicator(list, () => [modelValue, options.length]);
 </script>
 
 <template>
