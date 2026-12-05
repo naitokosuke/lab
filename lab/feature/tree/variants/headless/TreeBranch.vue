@@ -5,31 +5,30 @@ import type { RawNode } from "../../core";
 import { groupCtxKey, useRootCtx } from "./ctx";
 import TreeBranch from "./TreeBranch.vue";
 
-const props = defineProps<{ item: RawNode; depth?: number }>();
+const { item, depth = 0 } = defineProps<{ item: RawNode; depth?: number }>();
 
 const root = useRootCtx();
 const parentGroup = inject(groupCtxKey, null);
-const depth = computed(() => props.depth ?? 0);
-const hasChildren = computed(() => (props.item.children?.length ?? 0) > 0);
+const hasChildren = computed(() => (item.children?.length ?? 0) > 0);
 
 // 自分を Root に登録 — DOM の compound-component nesting から hierarchy を作る
-const unregister = root.registerItem(props.item.id, {
-  id: props.item.id,
+const unregister = root.registerItem(item.id, {
+  id: item.id,
   hasChildren: hasChildren.value,
-  depth: depth.value,
+  depth,
   parentId: parentGroup?.groupId ?? null,
 });
 onMounted(() => {
-  root.setParent(props.item.id, parentGroup?.groupId ?? null);
+  root.setParent(item.id, parentGroup?.groupId ?? null);
 });
 onUnmounted(unregister);
 
 // 子の inject 用に自分の groupId を provide
-provide(groupCtxKey, { groupId: props.item.id });
+provide(groupCtxKey, { groupId: item.id });
 
-const isOpen = computed(() => root.isOpen(props.item.id));
-const isSelected = computed(() => root.isSelected(props.item.id));
-const isFocused = computed(() => root.focusedId.value === props.item.id);
+const isOpen = computed(() => root.isOpen(item.id));
+const isSelected = computed(() => root.isSelected(item.id));
+const isFocused = computed(() => root.focusedId.value === item.id);
 </script>
 
 <template>

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /** breadcrumb スロット用。ID と title の配列を区切り表示 */
-defineProps<{
+const { path } = defineProps<{
   /** ルート -> 選択ノード の順 */
   path: readonly { id: string; title: string }[];
 }>();

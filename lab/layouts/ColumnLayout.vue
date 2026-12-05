@@ -2,7 +2,7 @@
 import type { LabLayout } from "../pages/meta";
 
 /** Frames a lab page in a centred column under its title */
-defineProps<{ title: string; width: Exclude<LabLayout, "fullscreen"> }>();
+const { title, width } = defineProps<{ title: string; width: Exclude<LabLayout, "fullscreen"> }>();
 defineSlots<{ default(): unknown }>();
 </script>
 

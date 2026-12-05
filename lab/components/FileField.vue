@@ -1,5 +1,5 @@
 <script setup lang="ts">
-defineProps<{ label: string; accept?: string }>();
+const { label, accept } = defineProps<{ label: string; accept?: string }>();
 const emit = defineEmits<{ select: [file: File] }>();
 
 function onChange(e: Event): void {

@@ -2,15 +2,15 @@
 import { onMounted, ref, toRef, watch } from "vue";
 import { provideRoot, type OpenMode, type SelectionMode } from "./ctx";
 
-const props = defineProps<{
+const { openMode, selectionMode } = defineProps<{
   openMode: OpenMode;
   selectionMode: SelectionMode;
 }>();
 
 const rootEl = ref<HTMLElement | null>(null);
 const ctx = provideRoot({
-  openMode: toRef(props, "openMode"),
-  selectionMode: toRef(props, "selectionMode"),
+  openMode: toRef(() => openMode),
+  selectionMode: toRef(() => selectionMode),
 });
 
 defineExpose({ ctx });

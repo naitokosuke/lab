@@ -1,7 +1,7 @@
 <script setup lang="ts" generic="T extends string">
 const model = defineModel<T>({ required: true });
 
-defineProps<{
+const { name, options, legend } = defineProps<{
   name: string;
   options: ReadonlyArray<{ value: T; label: string; description?: string }>;
   legend?: string;

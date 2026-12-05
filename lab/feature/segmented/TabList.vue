@@ -8,20 +8,23 @@ import { revealScroll } from "./core/reveal";
  * A tab list whose underline slides and stretches to the selected tab, sharing the segmented
  * control's indicator. `duration` (ms) and `easing` drive the underline's morph.
  */
-const props = withDefaults(
-  defineProps<{
-    tabs: readonly Option<V>[];
-    modelValue: V;
-    label: string;
-    duration?: number;
-    easing?: string;
-  }>(),
-  { duration: 350, easing: "cubic-bezier(0.22, 1, 0.36, 1)" },
-);
+const {
+  tabs,
+  modelValue,
+  label,
+  duration = 350,
+  easing = "cubic-bezier(0.22, 1, 0.36, 1)",
+} = defineProps<{
+  tabs: readonly Option<V>[];
+  modelValue: V;
+  label: string;
+  duration?: number;
+  easing?: string;
+}>();
 const emit = defineEmits<{ "update:modelValue": [value: V] }>();
 
 const list = useTemplateRef<HTMLElement>("list");
-const { style, ready } = useIndicator(list, () => [props.modelValue, props.tabs.length]);
+const { style, ready } = useIndicator(list, () => [modelValue, tabs.length]);
 
 /**
  * A row longer than its box scrolls; the chosen tab is brought into it, so the choice is never
@@ -45,7 +48,7 @@ async function reveal(smooth: boolean) {
   row.scrollTo({ left: to, behavior: smooth && !reduce ? "smooth" : "auto" });
 }
 watch(
-  () => props.modelValue,
+  () => modelValue,
   () => void reveal(true),
 );
 onMounted(() => void reveal(false));

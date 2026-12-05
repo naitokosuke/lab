@@ -8,18 +8,19 @@ import { useTextMorph } from "./composable";
  * digits. A part's `tone` is a class on its characters, for the parent to style with
  * `:deep(.tone)`.
  */
-const props = withDefaults(
-  defineProps<{ parts: readonly MorphPart[]; duration?: number; easing?: string }>(),
-  { duration: 280, easing: "cubic-bezier(0.22, 1, 0.36, 1)" },
-);
+const {
+  parts,
+  duration = 280,
+  easing = "cubic-bezier(0.22, 1, 0.36, 1)",
+} = defineProps<{ parts: readonly MorphPart[]; duration?: number; easing?: string }>();
 
 const root = useTemplateRef<HTMLElement>("root");
 const exits = useTemplateRef<HTMLElement>("exits");
-const text = computed(() => props.parts.map((p) => p.text).join(""));
+const text = computed(() => parts.map((p) => p.text).join(""));
 
-const { glyphs, stats } = useTextMorph(root, exits, () => props.parts, {
-  duration: () => props.duration,
-  easing: () => props.easing,
+const { glyphs, stats } = useTextMorph(root, exits, () => parts, {
+  duration: () => duration,
+  easing: () => easing,
 });
 
 defineExpose({ stats });

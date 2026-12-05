@@ -1,5 +1,5 @@
 <script setup lang="ts">
-defineProps<{ label: string; min?: number; max?: number; step?: number }>();
+const { label, min, max, step } = defineProps<{ label: string; min?: number; max?: number; step?: number }>();
 const model = defineModel<number>({ required: true });
 </script>
 

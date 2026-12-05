@@ -5,7 +5,7 @@ import type { RawNode } from "../../core";
 import { nestedCtxKey } from "./ctx";
 import TreeNode from "./TreeNode.vue";
 
-const props = defineProps<{
+const { node, depth } = defineProps<{
   node: RawNode;
   depth: number;
 }>();
@@ -13,9 +13,9 @@ const props = defineProps<{
 const ctx = inject(nestedCtxKey);
 if (ctx === undefined) throw new Error("TreeNode must be used inside <component.vue>");
 
-const hasChildren = computed(() => (props.node.children?.length ?? 0) > 0);
-const isOpened = computed(() => ctx.openedIds.value.has(props.node.id));
-const isSelected = computed(() => ctx.selectedId.value === props.node.id);
+const hasChildren = computed(() => (node.children?.length ?? 0) > 0);
+const isOpened = computed(() => ctx.openedIds.value.has(node.id));
+const isSelected = computed(() => ctx.selectedId.value === node.id);
 </script>
 
 <template>

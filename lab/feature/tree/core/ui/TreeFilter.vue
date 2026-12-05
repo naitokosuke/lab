@@ -1,5 +1,5 @@
 <script setup lang="ts">
-defineProps<{
+const { modelValue, placeholder } = defineProps<{
   modelValue: string;
   placeholder?: string;
 }>();

@@ -3,7 +3,7 @@ import { computed, onMounted, onUnmounted, ref, useTemplateRef } from "vue";
 import { layoutWithLines, type PrepareOptions } from "./index";
 import { usePretext } from "./composable";
 
-const props = defineProps<{
+const { text, font, lineHeight, options } = defineProps<{
   text: string;
   font: string;
   lineHeight: number;
@@ -14,14 +14,14 @@ const containerRef = useTemplateRef<HTMLElement>("container");
 const width = ref(0);
 
 const { prepared } = usePretext(
-  () => props.text,
-  () => props.font,
-  () => props.options,
+  () => text,
+  () => font,
+  () => options,
 );
 
 const result = computed(() =>
   width.value > 0
-    ? layoutWithLines(prepared.value, width.value, props.lineHeight)
+    ? layoutWithLines(prepared.value, width.value, lineHeight)
     : { lines: [], height: 0, lineCount: 0 },
 );
 

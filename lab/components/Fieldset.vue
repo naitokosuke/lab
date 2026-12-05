@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /** A bordered group of controls under a legend */
-defineProps<{ legend: string }>();
+const { legend } = defineProps<{ legend: string }>();
 defineSlots<{ default(): unknown }>();
 </script>
 

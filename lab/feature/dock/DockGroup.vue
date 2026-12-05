@@ -4,7 +4,7 @@
  * nothing, divider and all, and the dock shrinks around it; opened, it unfolds and the dock
  * grows. Folded items are inert. The icons inside may still grow upward out of the glass.
  */
-defineProps<{ open: boolean }>();
+const { open } = defineProps<{ open: boolean }>();
 defineSlots<{ default(): unknown }>();
 </script>
 

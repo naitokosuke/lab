@@ -131,7 +131,8 @@ export function provideRoot(args: { openMode: Ref<OpenMode>; selectionMode: Ref<
   }
 
   const visibleOrderedIds = computed<readonly NodeId[]>(() => {
-    void itemsTrigger.value;
+    // reading itemsTrigger tracks registrations; before the first one there is nothing to list
+    if (itemsTrigger.value === 0) return [];
     // open に基づく可視リスト。簡略のため: items は depth 順ではないので
     // parentId -> children の対応を再構築し、root から DFS で並べる。
     const childrenOf = new Map<NodeId | null, NodeId[]>();
