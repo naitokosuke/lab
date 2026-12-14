@@ -24,8 +24,8 @@ catalogs:
   typecheck:
     tsrs: 7.1.0-beta.tsrs7
   cloudflare-deploy:
-    cf: 1.0.0-rc.7
-    "@cloudflare/vite-plugin": 2.0.0-rc.9
+    cf: ^1.1.0
+    "@cloudflare/vite-plugin": ^2.0.3
 
 overrides:
   vite: "catalog:vite-plus"
