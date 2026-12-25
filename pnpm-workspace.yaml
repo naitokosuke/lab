@@ -5,27 +5,27 @@ packages:
 # swapping the library that fills it.
 catalogs:
   vue:
-    vue: 3.6.0-rc.17
-    "@vue/compiler-sfc": 3.6.0-rc.17
-    vue-router: ^5.6.1
+    vue: 3.6.0-rc.20
+    "@vue/compiler-sfc": 3.6.0-rc.20
+    vue-router: ^5.7.6
     vize: ^0.842.0
     "@vizejs/vite-plugin": ^0.842.0
   validation:
-    valibot: ^1.5.0
+    valibot: ^1.6.0
   text-layout:
     "@chenglou/pretext": ^1.0.0
   virtual-scroll:
-    "@tanstack/vue-virtual": ^3.13.58
+    "@tanstack/vue-virtual": ^3.14.4
   vite-plus:
     vite: npm:@voidzero-dev/vite-plus-core@^8.4.0
     vite-plus: ^1.9.0
   css-transform:
     lightningcss: ^1.33.0
   typecheck:
-    tsrs: 7.1.0-beta.tsrs7
+    tsrs: 7.1.0
   cloudflare-deploy:
-    cf: ^1.1.0
-    "@cloudflare/vite-plugin": ^2.0.3
+    cf: ^1.4.0
+    "@cloudflare/vite-plugin": ^2.2.3
 
 overrides:
   vite: "catalog:vite-plus"
