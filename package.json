@@ -22,7 +22,6 @@
     "cf": "catalog:cloudflare-deploy",
     "lightningcss": "catalog:css-transform",
     "tsrs": "catalog:typecheck",
-    "vite": "catalog:vite-plus",
     "vite-plus": "catalog:vite-plus",
     "vize": "catalog:vue"
   },
