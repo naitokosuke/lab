@@ -21,7 +21,7 @@ catalogs:
   css-transform:
     lightningcss: ^1.33.0
   typecheck:
-    tsrs: 7.1.0
+    tsrs: 7.1.1
   cloudflare-deploy:
     cf: ^1.4.0
     "@cloudflare/vite-plugin": ^2.2.3
